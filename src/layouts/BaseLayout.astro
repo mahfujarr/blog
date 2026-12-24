@@ -31,6 +31,24 @@ const {
       if (savedTheme === "dark")
         document.documentElement.dataset.theme = "dark";
 
+      const syncGiscusTheme = () => {
+        const iframe = document.querySelector("iframe.giscus-frame");
+        if (!iframe) return;
+        iframe.contentWindow?.postMessage(
+          {
+            giscus: {
+              setConfig: {
+                theme:
+                  document.documentElement.dataset.theme === "dark"
+                    ? "dark"
+                    : "light",
+              },
+            },
+          },
+          "https://giscus.app",
+        );
+      };
+
       document.addEventListener("DOMContentLoaded", () => {
         const themeToggle = document.querySelector(".theme-toggle");
         themeToggle?.addEventListener("click", () => {
@@ -38,6 +56,11 @@ const {
           document.documentElement.dataset.theme = dark ? "" : "dark";
           localStorage.setItem("theme", dark ? "light" : "dark");
           themeToggle.setAttribute("aria-pressed", String(!dark));
+          syncGiscusTheme();
+        });
+
+        window.addEventListener("message", (event) => {
+          if (event.origin === "https://giscus.app") syncGiscusTheme();
         });
 
         const menuToggle = document.querySelector(".menu-toggle");
