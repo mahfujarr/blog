@@ -69,6 +69,18 @@ a {
   font: inherit;
   cursor: pointer;
 }
+.theme-toggle .theme-icon {
+  font-size: 1rem;
+}
+.theme-toggle .theme-icon-sun {
+  display: none;
+}
+html[data-theme="dark"] .theme-toggle .theme-icon-moon {
+  display: none;
+}
+html[data-theme="dark"] .theme-toggle .theme-icon-sun {
+  display: inline-block;
+}
 .nav > .theme-toggle {
   display: none;
 }
