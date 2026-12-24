@@ -58,19 +58,25 @@ a {
   gap: 1rem;
 }
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 auto;
   width: 2.35rem;
   height: 2.35rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 0.35rem 0.55rem;
+  padding: 0;
+  line-height: 1;
+  text-align: center;
   color: var(--text);
   background: transparent;
   font: inherit;
+  font-size: 0;
   cursor: pointer;
 }
 .theme-toggle .theme-icon {
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 .theme-toggle .theme-icon-sun {
   display: none;
@@ -392,9 +398,18 @@ footer {
   .nav {
     position: relative;
   }
+  .nav .brand {
+    order: 1;
+  }
+  .nav > .theme-toggle {
+    order: 2;
+    margin-left: auto;
+  }
+  .nav .menu-toggle {
+    order: 3;
+  }
   .nav > .theme-toggle {
     display: inline-flex;
-    margin-left: auto;
   }
   .nav nav {
     display: none;
