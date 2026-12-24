@@ -215,6 +215,12 @@ h2 {
   max-width: 100%;
   border-radius: 12px;
 }
+.related-posts {
+  margin-top: 4rem;
+}
+.related-posts .post-grid {
+  padding-bottom: 0;
+}
 .image-gallery {
   position: relative;
   display: flex;
