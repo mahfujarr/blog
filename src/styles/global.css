@@ -81,10 +81,6 @@ html[data-theme="dark"] .theme-toggle .theme-icon-moon {
 html[data-theme="dark"] .theme-toggle .theme-icon-sun {
   display: inline-block;
 }
-.nav > .theme-toggle {
-  display: none;
-}
-.mobile-theme-toggle,
 .menu-toggle {
   display: none;
 }
@@ -398,7 +394,7 @@ footer {
   .nav {
     position: relative;
   }
-  .nav > .mobile-theme-toggle {
+  .nav > .theme-toggle {
     display: inline-flex;
     margin-left: auto;
   }
@@ -418,9 +414,6 @@ footer {
   }
   .nav nav.open {
     display: flex;
-  }
-  .nav nav .theme-toggle {
-    display: none;
   }
   .nav nav a {
     padding: 0.55rem 0.75rem;
