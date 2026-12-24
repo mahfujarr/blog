@@ -111,23 +111,16 @@ html[data-theme="dark"] .theme-toggle .theme-icon-sun {
 }
 nav {
   display: flex;
-  gap: 0.2rem;
+  gap: 1.25rem;
   align-items: center;
-  padding: 0.25rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
 }
 nav a {
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
   text-decoration: none;
   color: var(--muted);
   font-size: var(--text-size);
 }
 nav a:hover {
   color: var(--accent);
-  background: var(--bg);
 }
 .hero {
   padding: 4rem 0 1.5rem;
@@ -418,6 +411,8 @@ footer {
     align-items: stretch;
     min-width: 170px;
     padding: 0.45rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
     border-radius: 14px;
     box-shadow: var(--shadow);
   }
