@@ -12,15 +12,21 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
       <div class="eyebrow">Notes from the journey</div>
       <h1>Building, learning, and figuring things out.</h1>
       <p class="lede">
-        A personal space for the things I build, learn, explore, and think
-        about along the way.
+        A personal space for the things I build, learn, explore, and think about
+        along the way.
       </p>
     </section>
     <h2>Latest posts</h2>
     <section class="post-grid">
       {posts.map((post) => (
         <article class="card">
-          <div class="tag">{post.data.category}</div>
+          <div class="tag">
+            <a
+              href={`/blog/categories/${post.data.category.toLowerCase().replaceAll(" ", "-")}/`}
+            >
+              {post.data.category}
+            </a>
+          </div>
           <h3>
             <a href={`/blog/${post.id}/`}>{post.data.title}</a>
           </h3>

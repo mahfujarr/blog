@@ -15,7 +15,13 @@ const { Content } = await render(post);
 >
   <div class="container">
     <article class="article">
-      <div class="tag">{post.data.category}</div>
+      <div class="tag">
+        <a
+          href={`/blog/categories/${post.data.category.toLowerCase().replaceAll(" ", "-")}/`}
+        >
+          {post.data.category}
+        </a>
+      </div>
       <h1>{post.data.title}</h1>
       <div class="meta">
         {post.data.pubDate.toLocaleDateString("en-US", { dateStyle: "long" })} ·{" "}

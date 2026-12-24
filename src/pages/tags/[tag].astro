@@ -1,0 +1,39 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
+  return tags.map((tag) => ({
+    params: { tag: tag.toLowerCase().replaceAll(" ", "-") },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  }));
+}
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+const { tag, posts: tagPosts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag} | Mahfujar's Blog`}>
+  <div class="container">
+    <section class="article archive-page">
+      <div class="eyebrow">Tag</div>
+      <h1>#{tag}</h1>
+      <section class="post-grid">
+        {tagPosts.map((post) => (
+          <article class="card">
+            <div class="tag">{post.data.category}</div>
+            <h3>
+              <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+            </h3>
+            <p>{post.data.description}</p>
+            <div class="meta">
+              {post.data.pubDate.toLocaleDateString("en-US", {
+                dateStyle: "medium",
+              })}
+            </div>
+          </article>
+        ))}
+      </section>
+    </section>
+  </div>
+</BaseLayout>
