@@ -1,0 +1,38 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout>
+  <div class="container">
+    <section class="hero">
+      <div class="eyebrow">Notes from the journey</div>
+      <h1>Building, learning, and figuring things out.</h1>
+      <p class="lede">
+        A personal space for the things I build, learn, explore, and think
+        about along the way.
+      </p>
+    </section>
+    <h2>Latest posts</h2>
+    <section class="post-grid">
+      {posts.map((post) => (
+        <article class="card">
+          <div class="tag">{post.data.category}</div>
+          <h3>
+            <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+          </h3>
+          <p>{post.data.description}</p>
+          <div class="meta">
+            {post.data.pubDate.toLocaleDateString("en-US", {
+              dateStyle: "medium",
+            })}{" "}
+            · {post.data.tags.join(" · ")}
+          </div>
+        </article>
+      ))}
+    </section>
+  </div>
+</BaseLayout>
