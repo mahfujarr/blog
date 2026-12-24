@@ -26,6 +26,9 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
       type="search"
       placeholder="Search by title, topic, or tag"
     />
+    <p class="search-empty" hidden>
+      No posts match that search.
+    </p>
     <section class="post-grid">
       {posts.map((post) => (
         <article
