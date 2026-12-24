@@ -36,6 +36,13 @@ const {
           themeToggle.setAttribute("aria-pressed", String(!dark));
         });
 
+        const menuToggle = document.querySelector(".menu-toggle");
+        const nav = document.querySelector(".nav nav");
+        menuToggle?.addEventListener("click", () => {
+          const open = nav?.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(Boolean(open)));
+        });
+
         const search = document.querySelector(".post-search");
         if (search) {
           const cards = document.querySelectorAll("[data-post-search]");
@@ -93,11 +100,35 @@ const {
         <a class="brand" href="/blog/">
           <span class="terminal-mark">&gt;_</span>Mahfujar
         </a>
+        <button
+          class="mobile-theme-toggle theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          &#9790;
+        </button>
         <nav>
           <a href="/blog/">Blog</a>
           <a href="/blog/about/">About</a>
           <a href="https://mahfujarr.xyz">Portfolio &#8599;</a>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+          >
+            &#9790;
+          </button>
         </nav>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+        >
+          &#9776;
+        </button>
         <button
           class="theme-toggle"
           type="button"
