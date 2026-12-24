@@ -278,6 +278,12 @@ h2 {
 .related-posts {
   margin-top: 4rem;
 }
+.comments {
+  margin-top: 4rem;
+}
+.comments h2 {
+  margin-bottom: 1.25rem;
+}
 .related-posts .post-grid {
   padding-bottom: 0;
 }
