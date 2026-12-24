@@ -100,10 +100,8 @@ html[data-theme="dark"] .theme-toggle .theme-icon-sun {
   text-decoration: none;
   letter-spacing: -0.03em;
 }
-.terminal-mark {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  letter-spacing: -0.12em;
-  margin-right: 0.2rem;
+.brand i {
+  font-size: 2.1rem;
 }
 nav {
   display: flex;
