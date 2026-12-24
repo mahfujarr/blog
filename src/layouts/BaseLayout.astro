@@ -23,7 +23,19 @@ const {
       mermaid.initialize({ startOnLoad: true, theme: "neutral" });
     </script>
     <script is:inline>
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark")
+        document.documentElement.dataset.theme = "dark";
+
       document.addEventListener("DOMContentLoaded", () => {
+        const themeToggle = document.querySelector(".theme-toggle");
+        themeToggle?.addEventListener("click", () => {
+          const dark = document.documentElement.dataset.theme === "dark";
+          document.documentElement.dataset.theme = dark ? "" : "dark";
+          localStorage.setItem("theme", dark ? "light" : "dark");
+          themeToggle.setAttribute("aria-pressed", String(!dark));
+        });
+
         const search = document.querySelector(".post-search");
         if (search) {
           const cards = document.querySelectorAll("[data-post-search]");
@@ -80,6 +92,14 @@ const {
           <a href="/blog/about/">About</a>
           <a href="https://mahfujarr.xyz">Portfolio ↗</a>
         </nav>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+        >
+          ☾
+        </button>
       </div>
     </header>
     <main>

@@ -18,6 +18,15 @@
   color: var(--text);
   background: var(--bg);
 }
+:root[data-theme="dark"] {
+  --bg: #10231e;
+  --surface: #17352d;
+  --text: #eaf5ef;
+  --muted: #abc2b7;
+  --accent: #75c9a7;
+  --line: #315448;
+  --shadow: 0 18px 45px #00000033;
+}
 * {
   box-sizing: border-box;
 }
@@ -47,6 +56,19 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+.theme-toggle {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.55rem;
+  color: var(--text);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .brand {
   font-weight: 800;
