@@ -24,6 +24,18 @@ const {
     </script>
     <script is:inline>
       document.addEventListener("DOMContentLoaded", () => {
+        const search = document.querySelector(".post-search");
+        if (search) {
+          const cards = document.querySelectorAll("[data-post-search]");
+          search.addEventListener("input", () => {
+            const query = search.value.toLowerCase().trim();
+            cards.forEach((card) => {
+              card.hidden =
+                query && !card.dataset.postSearch.toLowerCase().includes(query);
+            });
+          });
+        }
+
         document.querySelectorAll(".article-content pre").forEach((block) => {
           const button = document.createElement("button");
           button.className = "copy-code";

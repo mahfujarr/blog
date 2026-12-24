@@ -17,9 +17,21 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
       </p>
     </section>
     <h2>Latest posts</h2>
+    <label class="search-label" for="post-search">
+      Search posts
+    </label>
+    <input
+      class="post-search"
+      id="post-search"
+      type="search"
+      placeholder="Search by title, topic, or tag"
+    />
     <section class="post-grid">
       {posts.map((post) => (
-        <article class="card">
+        <article
+          class="card"
+          data-post-search={`${post.data.title} ${post.data.description} ${post.data.category} ${post.data.tags.join(" ")}`}
+        >
           <div class="tag">
             <a
               href={`/blog/categories/${post.data.category.toLowerCase().replaceAll(" ", "-")}/`}
