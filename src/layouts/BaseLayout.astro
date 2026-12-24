@@ -24,6 +24,21 @@ const {
     </script>
     <script is:inline>
       document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".article-content pre").forEach((block) => {
+          const button = document.createElement("button");
+          button.className = "copy-code";
+          button.type = "button";
+          button.textContent = "Copy";
+          button.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(
+              block.querySelector("code")?.innerText ?? block.innerText,
+            );
+            button.textContent = "Copied";
+            setTimeout(() => (button.textContent = "Copy"), 1500);
+          });
+          block.appendChild(button);
+        });
+
         document.querySelectorAll(".image-gallery").forEach((gallery) => {
           if (gallery.querySelectorAll("img").length < 2) return;
           gallery.addEventListener(

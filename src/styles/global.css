@@ -189,11 +189,28 @@ h2 {
   margin-top: 2.5rem;
 }
 .article-content pre {
+  position: relative;
   overflow: auto;
   padding: 1rem;
   border-radius: 10px;
   background: #17352d;
   color: #eaf5ef;
+}
+.copy-code {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #eaf5ef55;
+  border-radius: 6px;
+  color: #eaf5ef;
+  background: #ffffff14;
+  font: inherit;
+  font-size: var(--small-size);
+  cursor: pointer;
+}
+.copy-code:hover {
+  background: #ffffff2b;
 }
 .article-content code {
   background: #e5eee9;
