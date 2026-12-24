@@ -47,7 +47,11 @@ const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
             {post.data.pubDate.toLocaleDateString("en-US", {
               dateStyle: "medium",
             })}{" "}
-            · {post.data.tags.join(" · ")}
+            {post.data.tags.map((tag) => (
+              <a href={`/blog/tags/${tag.toLowerCase().replaceAll(" ", "-")}/`}>
+                #{tag}
+              </a>
+            ))}
           </div>
         </article>
       ))}
